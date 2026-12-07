@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:KatalogMobilny"
              x:Class="KatalogMobilny.ProductListPage"
              Title="ProductListPage">
     <Grid RowSpacing="8" Padding="16">
@@ -9,6 +10,9 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
+        <Label Grid.Row="0" Text="Katalog produktów" 
+           FontSize="Large" FontAttributes="Bold" 
+           HorizontalOptions="Center" />
         <CollectionView Grid.Row="1" x:Name="ProductCollectionView" 
                         SelectionMode="Single"
                         SelectionChanged="ProductSelected">
@@ -17,20 +21,31 @@
                        HorizontalOptions="Center" 
                        VerticalOptions="Center" />
             </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Produkt">
+                    <VerticalStackLayout Padding="8">
+                        <Label Text="{Binding Nazwa}" FontAttributes="Bold" FontSize="16" />
+                        <Label Text="{Binding Kategoria}" />
+                        <Label Text="{Binding Cena, StringFormat='Cena: {0}'}" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
         </CollectionView>
-        <VerticalStackLayout Grid.Row="2"
+        <VerticalStackLayout Grid.Row="2">
             <Label x:Name="ProductCountLabel" Text="Produktów: 0" />
-            <Label x:Name="SelectedProductLabel" Text="Wybrany produkt: Brak" 
-                   FontSize="Large" FontAttributes="Bold" 
-                   HorizontalOptions="Center" />
+            <Label x:Name="SelectedProductLabel" Text="Wybrany produkt: Brak" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
-                <Button Grid.Column="0" HeightRequest="48" Text="Dodaj Produkt Testowy"
+                <Button Grid.Column="0" HeightRequest="48" Text="Dodaj produkt testowy" Clicked="AddProduct" />
+                <Button Grid.Column="1" HeightRequest="48" Text="Usuń wybrany produkt" Clicked="RemoveProduct" />
+            </Grid>
         </VerticalStackLayout>
     </Grid>
-    <!-- <VerticalStackLayout>
+    <!--
+    <VerticalStackLayout>
         <Label 
             Text="Welcome to .NET MAUI!"
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
-    </VerticalStackLayout> -->
+    </VerticalStackLayout>
+    -->
 </ContentPage>

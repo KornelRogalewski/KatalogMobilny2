@@ -5,7 +5,7 @@ using System.Text;
 
 namespace KatalogMobilny
 {
-    internal class Produkt
+    public class Produkt
     {
         private string _nazwa;
         public string Nazwa
