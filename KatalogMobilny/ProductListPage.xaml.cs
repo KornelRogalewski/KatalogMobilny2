@@ -60,4 +60,16 @@ public partial class ProductListPage : ContentPage
             DisplayAlert("Usuń", "Najpierw wybierz produkt z listy", "OK");
         }
     }
+
+    private void Plus10zl(object sender, EventArgs e)
+    {
+        if (ProductCollectionView.SelectedItem is Produkt selectedProduct)
+        {
+            selectedProduct.Cena += 10;
+        }
+        else
+        {
+            DisplayAlert("Dodaj 10 zł", "Najpierw wybierz produkt z listy", "OK");
+        }
+    }
 }

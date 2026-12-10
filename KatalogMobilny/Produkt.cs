@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Reflection.PortableExecutable;
+using System.ComponentModel;
 using System.Text;
 
 namespace KatalogMobilny
 {
-    public class Produkt
+    public class Produkt : INotifyPropertyChanged
     {
         private string _nazwa;
         public string Nazwa
@@ -40,6 +41,7 @@ namespace KatalogMobilny
                 else //w innym przypadku ustawiamy wartość prywatnego pola _cena na wartość podaną przez użytkownika
                 {
                     _cena = value;
+                    OnPropertyChanged(nameof(Cena));
                 }
             }
         }
@@ -52,6 +54,13 @@ namespace KatalogMobilny
         public double WartoscMagazynu
         {
             get { return Cena * Ilosc; }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        private void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         //konstruktor - ten wymaga podania wszytkich parametrów przy tworzeniu obiektu
