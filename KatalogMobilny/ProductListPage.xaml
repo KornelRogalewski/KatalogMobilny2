@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:local="clr-namespace:KatalogMobilny"
              x:Class="KatalogMobilny.ProductListPage"
+             xmlns:local="clr-namespace:KatalogMobilny"
              Title="ProductListPage">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Nowy" Clicked="NewProduct" />
+    </ContentPage.ToolbarItems>
     <Grid RowSpacing="8" Padding="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -23,18 +26,15 @@
             </CollectionView.EmptyView>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="local:Produkt">
-                    <Grid Padding="12, 8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <VerticalStackLayout Grid.Column="0">
+                    <Grid ColumnDefinitions="*,Auto" Padding="12,8" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Padding="8">
                             <Label Text="{Binding Nazwa}" FontAttributes="Bold" FontSize="16" />
-                            <Label Text="{Binding Kategoria}" />
+                            <Label Text="{Binding Kategoria}" 
+                               FontSize="13" TextColor="Gray"/>
+                            <Label Text="{Binding Cena, StringFormat='Cena: {0:C}'}" />
                         </VerticalStackLayout>
-                        <Label Grid.Column="1" Text="{Binding Cena, StringFormat='Cena: {0}'}" 
-                               VerticalOptions="Center" 
-                               HorizontalOptions="End" />
+                        <Label Grid.Column="1" VerticalOptions="Center"
+                               Text="{Binding Ilosc, StringFormat='{0} szt'}"/>
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
@@ -45,7 +45,7 @@
             <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
                 <Button Grid.Column="0" HeightRequest="48" Text="Dodaj produkt testowy" Clicked="AddProduct" />
                 <Button Grid.Column="1" HeightRequest="48" Text="Usuń wybrany produkt" Clicked="RemoveProduct" />
-                <Button Grid.Column="2" HeightRequest="48" Text="+10zł" Clicked="Plus10zl" />
+                <Button Grid.Column="2" HeightRequest="48" Text="+10 zł" Clicked="EditProduct" />
             </Grid>
         </VerticalStackLayout>
     </Grid>
